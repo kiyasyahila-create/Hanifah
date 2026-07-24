@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Hanifah</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(180deg,#020111,#050d2d,#000814);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+position:relative;
+}
+
+/* Bintang */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:.2;}
+to{opacity:1;}
+}
+
+/* Meteor */
+.meteor{
+position:absolute;
+width:3px;
+height:120px;
+background:linear-gradient(white,transparent);
+transform:rotate(45deg);
+animation:meteor 8s linear infinite;
+opacity:.8;
+}
+
+@keyframes meteor{
+0%{
+top:-20%;
+left:110%;
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+top:120%;
+left:-20%;
+opacity:0;
+}
+}
+
+/* Nebula */
+.nebula{
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#4b4dff55,transparent);
+filter:blur(60px);
+animation:moveNebula 15s ease-in-out infinite alternate;
+}
+
+@keyframes moveNebula{
+from{
+transform:translate(-80px,-40px);
+}
+to{
+transform:translate(80px,40px);
+}
+}
+
+/* Kotak surat */
+.card{
+position:relative;
+width:90%;
+max-width:800px;
+padding:40px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.2);
+backdrop-filter:blur(15px);
+border-radius:25px;
+box-shadow:0 0 30px rgba(255,255,255,.15);
+z-index:10;
+overflow:auto;
+max-height:85vh;
+}
+
+h1{
+text-align:center;
+font-size:40px;
+margin-bottom:25px;
+color:#9fe8ff;
+text-shadow:0 0 15px cyan;
+}
+
+#text{
+font-size:20px;
+line-height:1.9;
+white-space:pre-wrap;
+}
+
+button{
+margin-top:30px;
+display:block;
+margin-left:auto;
+margin-right:auto;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#29b6f6;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px cyan;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nebula"></div>
+<div class="meteor"></div>
+
+<div class="card">
+
+<h1>💌 Untuk Hanifah</h1>
+
+<div id="text"></div>
+
+<button onclick="window.location.href='Hal4.html '">
+Lanjutkan Perjalanan 🚀
+</button>
+
+</div>
+
+<script>
+
+// Membuat bintang
+for(let i=0;i<250;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*4+"s";
+
+star.style.width=(Math.random()*3+1)+"px";
+star.style.height=star.style.width;
+
+document.body.appendChild(star);
+
+}
+
+// Isi surat
+const pesan=`Untuk Hanifah...
+
+Hari ini bukan hanya tentang bertambahnya angka dalam usia.
+
+Hari ini adalah tentang bertambahnya pengalaman, pelajaran, dan kesempatan untuk menjadi pribadi yang lebih baik.
+
+Usia 18 tahun bukan akhir dari masa remaja, melainkan awal dari perjalanan menuju kedewasaan.
+
+Mungkin akan ada hari-hari yang membuatmu lelah.
+Ada keputusan yang sulit.
+Ada kegagalan yang membuatmu ingin menyerah.
+
+Namun percayalah...
+
+Setiap langkah yang kamu lalui akan membentukmu menjadi seseorang yang jauh lebih kuat.
+
+Jangan pernah takut gagal.
+Karena setiap kegagalan selalu membawa pelajaran.
+
+Jangan pernah merasa sendirian.
+Karena selalu ada Allah yang menjaga setiap langkahmu.
+
+Tetaplah menjadi pribadi yang baik.
+Tetap rendah hati.
+Tetaplah tersenyum.
+
+Semoga Allah selalu menjaga hatimu.
+Memberikan kesehatan.
+Melapangkan rezekimu.
+Memudahkan setiap urusanmu.
+Mengabulkan doa-doamu.
+Dan menjadikan setiap impianmu perlahan menjadi kenyataan.
+
+Terima kasih karena telah menjadi seseorang yang luar biasa.
+
+Selamat menapaki usia ke-18.
+
+Semoga perjalananmu selalu dipenuhi cahaya, harapan, dan keberkahan.
+
+✨ Dari seseorang yang ingin melihatmu selalu bahagia.`;
+
+let i=0;
+
+function ketik(){
+
+if(i<pesan.length){
+
+document.getElementById("text").innerHTML+=pesan.charAt(i);
+
+i++;
+
+setTimeout(ketik,25);
+
+}
+
+}
+
+ketik();
+
+function lanjut(){
+
+alert("Selanjutnya kita masuk ke Galeri Kenangan ❤️");
+
+}
+
+</script>
+
+</body>
+</html>

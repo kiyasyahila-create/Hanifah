@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Journey Through The Galaxy</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(to bottom,#020111,#000814,#001d3d);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+0%{opacity:.2;}
+100%{opacity:1;}
+}
+
+.planet{
+position:absolute;
+width:220px;
+height:220px;
+border-radius:50%;
+background:radial-gradient(circle at 30% 30%,#5dade2,#1b4f72,#000);
+top:8%;
+right:8%;
+box-shadow:0 0 70px #4fc3f7;
+animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{
+transform:translateY(20px);
+}
+}
+
+.meteor{
+position:absolute;
+width:3px;
+height:90px;
+background:linear-gradient(white,transparent);
+transform:rotate(45deg);
+animation:meteor 5s linear infinite;
+}
+
+@keyframes meteor{
+0%{
+top:-150px;
+left:110%;
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+top:120%;
+left:-20%;
+opacity:0;
+}
+}
+
+.content{
+position:relative;
+text-align:center;
+z-index:5;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:55px;
+text-shadow:0 0 20px cyan;
+margin-bottom:20px;
+}
+
+p{
+font-size:22px;
+opacity:.9;
+margin-bottom:40px;
+}
+
+button{
+padding:18px 45px;
+font-size:20px;
+border:none;
+border-radius:50px;
+background:#00c6ff;
+color:white;
+cursor:pointer;
+transition:.4s;
+box-shadow:0 0 20px cyan;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 40px cyan;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="planet"></div>
+
+<div class="meteor"></div>
+
+<div class="content">
+<h1>🌌 Welcome 🌌</h1>
+
+<p>
+Selamat datang di sebuah perjalanan kecil<br>
+di antara jutaan bintang...
+</p>
+
+<button onclick="window.location.href='Hal2.html'">
+ 🚀 Lanjutkan Perjalanan
+</button>
+
+
+
+</div>
+
+<script>
+
+const stars=document.querySelector(".stars");
+
+for(let i=0;i<250;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*5+"s";
+
+star.style.width=(Math.random()*3+1)+"px";
+
+star.style.height=star.style.width;
+
+stars.appendChild(star);
+
+}
+
+
+
+</script>
+
+</body>
+</html>

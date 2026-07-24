@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The End...</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:radial-gradient(circle at center,#101530,#050814,#000);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+/* Bintang */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+100%{opacity:1;}
+}
+
+/* Kotak */
+.box{
+width:90%;
+max-width:750px;
+padding:45px;
+text-align:center;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(18px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,.15);
+box-shadow:0 0 40px rgba(255,255,255,.15);
+}
+
+h1{
+font-size:45px;
+margin-bottom:30px;
+color:#9fe8ff;
+}
+
+#typing{
+font-size:22px;
+line-height:2;
+white-space:pre-wrap;
+min-height:350px;
+}
+
+.end{
+margin-top:30px;
+font-size:30px;
+color:#ffd700;
+opacity:0;
+transition:2s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🌌 Before You Leave...</h1>
+
+<div id="typing"></div>
+
+<div class="end" id="end">
+🤍 Made with Love<br>
+Especially for Hanifah<br><br>
+— Kiya
+</div>
+
+</div>
+
+<script>
+
+// Membuat bintang
+for(let i=0;i<220;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*4+"s";
+
+document.body.appendChild(star);
+
+}
+
+// Tulisan
+const text=`Aku cuma ingin mengatakan satu hal...
+
+Terima kasih.
+
+Terima kasih sudah menjadi seseorang yang baik.
+
+Maaf...
+Aku belum bisa memberikan hadiah yang paling indah.
+
+Website ini mungkin sederhana.
+
+Masih banyak kekurangan.
+
+Namun setiap halaman,
+setiap tulisan,
+dan setiap detiknya...
+
+kubuat dengan penuh ketulusan.
+
+Semoga Allah selalu menjagamu.
+
+Semoga semua impianmu perlahan menjadi kenyataan.
+
+Teruslah menjadi pribadi yang baik.
+
+Teruslah tersenyum.
+
+Dan...
+
+Keep Shining, Hanifah. ✨`;
+
+let i=0;
+
+function ketik(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(ketik,35);
+
+}else{
+
+setTimeout(()=>{
+document.getElementById("end").style.opacity="1";
+},1500);
+
+}
+
+}
+
+ketik();
+
+</script>
+
+</body>
+</html>
